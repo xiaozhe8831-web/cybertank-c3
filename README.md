@@ -13,9 +13,9 @@
 
 ## 一、直接下载烧录（免编译）
 
-前往本仓库 **Releases** 页面下载：
-- `CyberTank-C3-merged-0x0.bin` — **单文件合并固件，直接烧录到 `0x0`**
-- `CyberTank-C3-Firmware.zip` — 含合并固件、分离固件（`split_bins/`）、Windows/macOS/Linux 一键烧录脚本与中文烧录说明
+点击直接下载（已编译验证，零警告）：
+- [**CyberTank-C3-merged-0x0.bin**](https://github.com/xiaozhe8831-web/cybertank-c3/raw/main/firmware/CyberTank-C3-merged-0x0.bin)（1.4 MB）— **单文件合并固件，直接烧录到 `0x0`**
+- [**CyberTank-C3-Firmware.zip**](https://github.com/xiaozhe8831-web/cybertank-c3/raw/main/firmware/CyberTank-C3-Firmware.zip)（1.7 MB）— 含合并固件、分离固件（`split_bins/`）、Windows/macOS/Linux 一键烧录脚本与中文烧录说明
 
 ### 推荐烧录方式
 1. **浏览器免安装烧录**：Chrome / Edge 打开 https://espressif.github.io/esptool-js/ ，连接 ESP32-C3，地址填 `0x0`，选择 `CyberTank-C3-merged-0x0.bin` 点击 `Program`。
