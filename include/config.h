@@ -47,25 +47,31 @@
 #define TFT_SPI_FREQ 40000000
 
 // ============================================================
-// 2. ESP32-C3 引脚定义（适配 SuperMini / DevKitM-1）
-//    避开 USB(18/19) 与 Flash(11-17)
+// 2. ESP32-C3 SuperMini + 1.54寸 ST7789 接线定义
+//    VCC -> 3V3   GND -> GND
+//    SCL -> GPIO8 SDA -> GPIO10  RES -> GPIO2
+//    DC  -> GPIO1 CS  -> GPIO4   BL  -> 3V3（常亮，软件调光）
+//    注意：GPIO8 与板载蓝灯复用，刷屏时蓝灯可能微闪，属正常现象
 // ============================================================
-#define PIN_TFT_SCLK   4
-#define PIN_TFT_MOSI   6
-#define PIN_TFT_CS     7    // 若屏幕无 CS 引脚，改为 -1
-#define PIN_TFT_DC     5
-#define PIN_TFT_RST    10
-#define PIN_TFT_BL     1    // 背光 PWM 引脚（不需要调光可改为 -1）
+#define PIN_TFT_SCLK   8
+#define PIN_TFT_MOSI   10
+#define PIN_TFT_CS     4    // 若屏幕无 CS 引脚，改为 -1
+#define PIN_TFT_DC     1
+#define PIN_TFT_RST    2
+#define PIN_TFT_BL     -1   // BL/BLK 已直连 3V3（设为 -1，自动启用软件调光）
 
 // 交互按键
-// GPIO9 为开发板自带 BOOT 按键：短按=投喂，双击=敲缸，长按=切换主题
+// GPIO9 为开发板自带 BOOT 按键：
+//   长按 0.8s = 循环切换 4 个场景（鱼缸 -> 天气 -> 烟花孔明灯 -> 时钟）
+//   短按 = 投喂 / 放烟花 / 刷天气 / 换主题
+//   双击 = 敲缸惊吓 / 齐射烟花+孔明灯
 #define PIN_BTN_MAIN   9
 // 可选外接触摸/第二按键（如 TTP223 或轻触开关）
 // 默认低电平触发；若用 TTP223 默认高电平输出，把 TOUCH_ACTIVE_HIGH 改为 1
 #define PIN_BTN_TOUCH  3
 #define TOUCH_ACTIVE_HIGH 0
 
-// 可选板载状态灯（SuperMini 的 GPIO8 低电平点亮；不需要设为 -1）
+// GPIO8 已用作 SPI SCK，板载状态灯禁用
 #define PIN_STATUS_LED -1
 
 // ============================================================

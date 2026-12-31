@@ -190,6 +190,16 @@ void TankRenderer::render(const TankEngine& engine, const AppConfig& cfg, const 
   for (int16_t bandY = 0; bandY < TANK_H; bandY += BAND_HEIGHT) {
     int16_t bandH = min<int16_t>(BAND_HEIGHT, TANK_H - bandY);
     renderBand(bandY, bandH, engine, cfg, status, pal, shakeX, shakeY);
+#if PIN_TFT_BL < 0
+    if (_currentBrightness < 98) {
+      uint8_t scale = static_cast<uint8_t>((static_cast<uint16_t>(_currentBrightness) * 255) / 100);
+      uint16_t* buf = _band->getBuffer();
+      uint32_t count = static_cast<uint32_t>(TANK_W) * bandH;
+      for (uint32_t i = 0; i < count; i++) {
+        buf[i] = scale565(buf[i], scale);
+      }
+    }
+#endif
     _tft.setAddrWindow(0, bandY, TANK_W, bandH);
     _tft.writePixels(_band->getBuffer(), static_cast<uint32_t>(TANK_W) * bandH, true, false);
   }

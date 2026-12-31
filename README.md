@@ -11,33 +11,34 @@
 
 ---
 
-## 一、直接下载烧录（免编译）
+## 一、直接下载（Arduino IDE 单文件 / 免编译固件）
 
-点击直接下载（已编译验证，零警告）：
+- [**CyberTank_C3.ino**](https://github.com/xiaozhe8831-web/cybertank-c3/raw/main/arduino/CyberTank_C3/CyberTank_C3.ino)（123 KB）— **Arduino IDE 单文件工程，打开直接编译上传**
 - [**CyberTank-C3-merged-0x0.bin**](https://github.com/xiaozhe8831-web/cybertank-c3/raw/main/firmware/CyberTank-C3-merged-0x0.bin)（1.4 MB）— **单文件合并固件，直接烧录到 `0x0`**
-- [**CyberTank-C3-Firmware.zip**](https://github.com/xiaozhe8831-web/cybertank-c3/raw/main/firmware/CyberTank-C3-Firmware.zip)（1.7 MB）— 含合并固件、分离固件（`split_bins/`）、Windows/macOS/Linux 一键烧录脚本与中文烧录说明
+- [**CyberTank-C3-Firmware.zip**](https://github.com/xiaozhe8831-web/cybertank-c3/raw/main/firmware/CyberTank-C3-Firmware.zip)（1.7 MB）— 含 `.ino`、合并固件、分离固件（`split_bins/`）、一键烧录脚本与中文说明
 
-### 推荐烧录方式
-1. **浏览器免安装烧录**：Chrome / Edge 打开 https://espressif.github.io/esptool-js/ ，连接 ESP32-C3，地址填 `0x0`，选择 `CyberTank-C3-merged-0x0.bin` 点击 `Program`。
-2. **命令行烧录**：
-   ```bash
-   esptool --chip esp32c3 --port <你的串口> --baud 460800 write_flash -z 0x0 CyberTank-C3-merged-0x0.bin
-   ```
+### Arduino IDE 编译设置
+1. 安装开发板：`esp32 by Espressif Systems`
+2. 库管理安装：`Adafruit GFX Library`、`Adafruit ST7735 and ST7789 Library`、`ArduinoJson`（7.x）
+3. `Tools` 菜单：`Board: ESP32C3 Dev Module` · `USB CDC On Boot: Enabled` · `Flash Mode: DIO` · `Flash Size: 4MB (32Mb)` · `Partition Scheme: Huge APP (3MB No OTA/1MB SPIFFS)`
+
+### 浏览器免安装烧录
+Chrome / Edge 打开 https://espressif.github.io/esptool-js/ ，连接 ESP32-C3，地址填 `0x0`，选择 `CyberTank-C3-merged-0x0.bin` 点击 `Program`。
 
 ---
 
-## 二、默认接线（ESP32-C3 SuperMini / DevKitM-1 + ST7789）
+## 二、默认接线（ESP32-C3 SuperMini + 1.54寸 ST7789 240×240）
 
 | ST7789 引脚 | ESP32-C3 引脚 | 说明 |
 |---|---|---|
 | VCC | `3V3` | **请接 3.3V，切勿接 5V** |
 | GND | `GND` | 共地 |
-| SCL / SCK | `GPIO4` | SPI 时钟 |
-| SDA / MOSI | `GPIO6` | SPI 数据 |
-| RES / RST | `GPIO10` | 屏幕复位 |
-| DC / RS | `GPIO5` | 数据/命令 |
-| CS | `GPIO7` | 片选（无 CS 脚在 `include/config.h` 改为 `-1`） |
-| BLK / BL | `GPIO1` | 背光 PWM 调光（也可直连 3V3） |
+| SCL / SCK | `GPIO 8` | SPI 时钟（与板载蓝灯复用，刷屏微闪属正常现象） |
+| SDA / MOSI | `GPIO 10` | SPI 数据 |
+| RES / RST | `GPIO 2` | 屏幕复位 |
+| DC | `GPIO 1` | 数据/命令 |
+| CS | `GPIO 4` | 片选 |
+| BL / BLK | `3V3` | 常亮（程序已启用软件亮度调节） |
 
 ---
 

@@ -40,16 +40,16 @@
   0x10000 -> split_bins/firmware.bin
 
 -----------------------------------------
-二、默认接线（ESP32-C3 SuperMini / DevKitM-1 + ST7789 240x240）
+二、默认接线（ESP32-C3 SuperMini + 1.54寸 ST7789 240x240）
 -----------------------------------------
-VCC -> 3V3   (切勿接 5V)
+VCC -> 3V3      (切勿接 5V)
 GND -> GND
-SCL -> GPIO4
-SDA -> GPIO6
-RES -> GPIO10
-DC  -> GPIO5
-CS  -> GPIO7
-BLK -> GPIO1 (PWM 调光，也可直连 3V3)
+SCL -> GPIO 8   (与板载蓝灯复用，刷屏微闪属正常现象)
+SDA -> GPIO 10
+RES -> GPIO 2
+DC  -> GPIO 1
+CS  -> GPIO 4
+BLK -> 3V3      (常亮，已启用软件亮度调节)
 
 -----------------------------------------
 三、按键操作（板载 BOOT = GPIO9）
